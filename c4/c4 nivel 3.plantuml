@@ -1,0 +1,23 @@
+@startuml
+!include https://raw.githubusercontent.com/plantuml-stdlib/C4-PlantUML/master/C4_Component.puml
+
+Container_Boundary(app, "Backend PHP") {
+
+    Component(form, "index.html", "HTML", "Formulario de usuario")
+
+    Component(js, "script.js", "JavaScript", "Validación en cliente")
+
+    Component(proc, "procesar.php", "PHP", "Procesa datos y valida")
+
+    Component(conn, "conexion.php", "PHP", "Conexión a BD")
+
+}
+
+ContainerDb(db, "MySQL", "Base de datos")
+
+Rel(form, js, "Usa")
+Rel(form, proc, "Envía datos")
+Rel(proc, conn, "Usa")
+Rel(conn, db, "Consulta/Inserta")
+
+@enduml

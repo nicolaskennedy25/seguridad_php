@@ -1,0 +1,13 @@
+@startuml
+!include https://raw.githubusercontent.com/plantuml-stdlib/C4-PlantUML/master/C4_Context.puml
+
+Person(usuario, "Usuario", "Persona que se registra en el sistema")
+
+System(sistema, "Sistema de Registro Seguro", "Permite registrar usuarios de forma segura")
+
+SystemDb(bd, "Base de Datos MySQL", "Almacena usuarios")
+
+Rel(usuario, sistema, "Envía datos de registro")
+Rel(sistema, bd, "Guarda información")
+
+@enduml
